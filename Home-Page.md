@@ -1,0 +1,1 @@
+We are reproducing xNIDS's Area-Under-Curve fidelity score of 0.316 on the Average Descriptive Accuracy test, run against the Kitsune autoencoder-based intrusion detector on the Kitsune dataset (Table 3), using whichever capture and train/test split the paper's own released code uses.
