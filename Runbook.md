@@ -1,4 +1,4 @@
-A step-by-step technical manual so anyone (including Dr. Parra) can clone your repo and replicate your results from scratch.
+A step-by-step technical manual so anyone can clone your repo and replicate your results from scratch.
 
 Content to include:
 
