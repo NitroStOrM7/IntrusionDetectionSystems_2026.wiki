@@ -1,1 +1,1 @@
--To be filled out-
+Track ambiguities in the original paper and the practical choices we made to resolve them
