@@ -15,3 +15,8 @@ Model Architecture Compatibility:The original LSTM model could not be loaded dir
 Legacy Model Format:The original models were stored in the older .h5 format, which has reduced support in newer Keras versions.Decision:Converted and save the model using the modern .keras format.
 ----------------------------------------------------------------------------------
 Claim #3:
+Target Value Mismatch: The task states a target MAZ AUC of 0.887 for Kitsune (Table 5), but the paper lists 0.774 for xNIDS, and 0.887 does not appear anywhere in the paper. Decision: We use 0.774 as the paper's reference value and judge the claim by the ordering xNIDS > SHAP/LIME > LEMNA rather than an exact number.
+
+Unspecified MAZ Normalization: The paper says importance scores are "scaled to [0,1]" but does not state the normalization rule, bin count, or whether curves are pooled across samples. Decision: We scale each explanation as |β| divided by its maximum, pool all scores into one 100-bin histogram, and compute the AUC with the trapezoid rule.
+
+Detector and Dataset Differences: The paper uses Kitsune "with its published dataset" without naming the attack, and the official KitNET is not used in our pipeline. Decision: We reimplemented KitNET in PyTorch and trained it on the Kitsune Mirai data, which gives lower recall than the paper (0.737 vs 0.997).
