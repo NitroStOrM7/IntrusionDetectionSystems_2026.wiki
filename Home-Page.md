@@ -4,4 +4,4 @@ Claim #1: We are reproducing xNIDS's Area-Under-Curve fidelity score of 0.316 on
 
 Claim #2: We are reproducing xNIDS’s explanation fidelity scores on the NSL-KDD dataset, targeting an AUC-ADA score of 0.842 on the Autoencoder model and 0.815 on the RNN model (Table 4).
 
-Claim #3: We are reproducing xNIDS’s explanation sparsity metric, targeting a Most Absolute Zero (MAZ) AUC score of 0.887 for Kitsune (Table 5) and verifying that xNIDS outperforms standard baselines (LIME, SHAP, LEMNA) in identifying minimal feature subsets.
+Claim #3: We are reproducing xNIDS’s explanation sparsity metric, targeting a Most Absolute Zero (MAZ) AUC score of 0.774 for Kitsune (Table 5) and verifying that xNIDS outperforms standard baselines (LIME, SHAP, LEMNA) in identifying minimal feature subsets.
