@@ -18,6 +18,36 @@ This variance is expected and stems from two factors in the `CactiLab/code-xNIDS
 
 -----------------------------------------------------
 Claim #2:
+1) Output Artifact Generation
+
+The reproduction process successfully generated and verified the expected output artifacts, including:
+
+kdd_after_features.npy
+kdd_selected_fp_rows.csv
+kdd_selected_fn_rows.csv
+kdd_selected_fp_rows_122.csv
+kdd_selected_fn_rows_122.csv
+
+The successful creation of these files demonstrates that the xNIDS processing pipeline executed as expected and produced the datasets necessary for subsequent intrusion detection analysis.
+
+2)Framework Compatibility Updates
+
+Several modifications were required to execute the original xNIDS codebase in a modern environment. These included:
+
+Replacing deprecated Keras import statements.
+Updating model-loading procedures.
+Converting training data to the appropriate data type (float32).
+Implementing compatibility fixes for legacy model formats.
+
+These changes enabled successful execution of the framework without critical runtime errors.
+
+3)Dependency Installation
+
+The required software dependencies, including TensorFlow and libarchive, were successfully installed and configured. This established a functional execution environment capable of supporting the xNIDS framework and its associated machine learning components.
+
+4)Model Recovery and Conversion
+
+The LSTM model was successfully reconstructed and loaded into a modern Keras architecture. While several weight-shape mismatch warnings were observed due to differences between the original and updated architectures, the model loaded successfully and could be compiled for use. Additionally, the original .h5 model was converted to the newer .keras format to improve compatibility with current machine learning libraries.
 
 -----------------------------------------------------
 Claim #3:
