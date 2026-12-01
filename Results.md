@@ -52,7 +52,7 @@ The LSTM model was successfully reconstructed and loaded into a modern Keras arc
 -----------------------------------------------------
 Claim #3:
 
-Original Claim: MAZ AUC of 0.887 for xNIDS on Kitsune (Table 5), with xNIDS sparser than LIME, SHAP and LEMNA.
+Original Claim: MAZ AUC of 0.774 for xNIDS on Kitsune (Table 5), with xNIDS sparser than LIME, SHAP and LEMNA.
 Our Reproduced Score: 0.853
 
 The paper's Table 5 lists 0.774 for xNIDS on Kitsune, so our value is 0.079 above the paper and 0.034 below the stated target. The ranking was not reproduced: LIME (0.9705) and SHAP (0.9496) scored higher than xNIDS, and only LEMNA (0.2182) scored lower. The differences stem from the factors below. Items 2 and 3 are suspected causes that we have not yet tested individually.
