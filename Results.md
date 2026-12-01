@@ -58,7 +58,7 @@ Our Reproduced Score: 0.853
 The paper's Table 5 lists 0.774 for xNIDS on Kitsune, so our value is 0.079 above the paper and 0.034 below the stated target. The ranking was not reproduced: LIME (0.9705) and SHAP (0.9496) scored higher than xNIDS, and only LEMNA (0.2182) scored lower. The differences stem from the factors below. Items 2 and 3 are suspected causes that we have not yet tested individually.
 
 Target Value Mismatch
-The 0.887 target does not appear in the paper. Table 5 reports 0.774 for xNIDS, 0.685 for SHAP, 0.650 for LIME and 0.542 for LEMNA on Kitsune.
+Table 5 reports 0.774 for xNIDS, 0.685 for SHAP, 0.650 for LIME and 0.542 for LEMNA on Kitsune.
 The metric is Mass Around Zero, not "Most Absolute Zero". We therefore judge the claim by the ordering xNIDS > SHAP/LIME > LEMNA instead of matching an exact number.
 Unspecified Metric and Method Details
 The paper says importance scores are "scaled to [0,1]" but does not state the normalization rule, histogram bin count, or whether curves are pooled across samples. We use |β| divided by its maximum, a pooled 100-bin histogram, and the trapezoid rule, which can shift every method's AUC.
