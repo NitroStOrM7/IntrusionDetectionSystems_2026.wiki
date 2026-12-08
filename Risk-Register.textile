@@ -6,7 +6,7 @@ Risk 2 (Data Preprocessing Errors): “PCAP parsing errors or missing preprocess
 
 ---------------------------
 Milestone #2:
-Risk 1: Unverified Baseline Classifier (Severity: High | Likelihood: Medium | Impact: High): Evaluating explanation fidelity on under-trained or misconfigured NSL-KDD models can distort ADA curves and invalidate AUC-ADA comparisons. Mitigation: Verify baseline NSL-KDD detection accuracy, precision, recall, and FPR first against expected reference performance before interpreting explanation fidelity scores.
+Risk 1: Upstream Repository Drift or Missing Artifacts (Severity: Medium | Likelihood: Low | Impact: High): Changes in CactiLab/code-xNIDS or missing dataset/checkpoint paths can break script assumptions or expected output formats. Mitigation: Record the repository commit or release used, verify NSL-KDD file paths in the working directory before execution, and archive raw notebook outputs.
 
  Risk 2: Metric & Seed Variance (Severity: Medium | Likelihood: Medium | Impact: Medium): Stochastic model training, random sampling in explanation.py, or TensorFlow 2.13.1 execution differences can cause slight score shifts relative to reported numbers. Mitigation: Define a clear numeric tolerance band (e.g., $\pm 0.02$) and check rank/trend consistency alongside raw scores; record random seeds where supported.
 ---------------------------
