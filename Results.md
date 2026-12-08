@@ -1,6 +1,6 @@
 
 
-Claim #1:
+Milestone #1:
 
 Original Claim: AUC-ADA score of 0.316 using Kitsune autoencoder.
 Our Reproduced Score: 0.175
@@ -17,7 +17,7 @@ This variance is expected and stems from two factors in the `CactiLab/code-xNIDS
    * In `cvxpy >= 1.4`, the default interior-point solver shifted from `ECOS`/`OSQP` (used when the paper was published in 2023) to `Clarabel`. This solver change alters the floating-point convergence tolerances during Sparse Group Lasso weight generation, shifting the resulting feature importance rankings and downstream AUC calculation.
 
 -----------------------------------------------------
-Claim #2:
+Milestone #2:
 1) Output Artifact Generation
 
 The reproduction process successfully generated and verified the expected output artifacts, including:
@@ -50,7 +50,7 @@ The required software dependencies, including TensorFlow and libarchive, were su
 The LSTM model was successfully reconstructed and loaded into a modern Keras architecture. While several weight-shape mismatch warnings were observed due to differences between the original and updated architectures, the model loaded successfully and could be compiled for use. Additionally, the original .h5 model was converted to the newer .keras format to improve compatibility with current machine learning libraries.
 
 -----------------------------------------------------
-Claim #3:
+Milestone #3:
 
 Original Claim: MAZ AUC of 0.774 for xNIDS on Kitsune (Table 5), with xNIDS sparser than LIME, SHAP and LEMNA.
 Our Reproduced Score: 0.853
