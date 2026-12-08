@@ -8,11 +8,13 @@ Environment Dependency Mismatch: "Original code relies on legacy library version
 
 ----------------------------------------------------------------------------------
 Milestone #2:
-Legacy Software Dependencies:The xNIDS framework used deprecated TensorFlow/Keras functions that were incompatible with modern software versions, causing execution failures. Decision:Updated outdated Keras imports and apply compatibility patches to the source code. Specifically, deprecated import statements were replaced with supported alternatives.
+Gap: Unspecified model variants and history configuration (stateless kdd.ipynb vs. stateful kdd_histroy.ipynb).Decision: Lock down the exact code-xNIDS notebook, model architectures (AE-IDS and RNN-IDS), and paper table reference tied to the 0.842 and 0.815 targets.
 
-Model Architecture Compatibility:The original LSTM model could not be loaded directly because of architecture differences between the legacy implementation and Keras 3, resulting in weight-shape mismatch warnings.Decision: Reconstructed the LSTM architecture and load weights using the skip_mismatch=True option to bypass incompatible parameters.
+Gap: Undefined feature-perturbation step range (k), perturbation method, and evaluation sample size for AUC-ADA.Decision: Explicitly document the exact feature-modification range, perturbation strategy, and test sample count used when computing AUC-ADA.
 
-Legacy Model Format:The original models were stored in the older .h5 format, which has reduced support in newer Keras versions.Decision:Converted and save the model using the modern .keras format.
+Gap: Exact point targets (0.842 and 0.815) stated without an acceptable pass/fail variance margin.Decision: Establish a concrete numeric tolerance threshold (e.g., within $\pm 0.02$ of the target scores and preserving Autoencoder > RNN ordering) to define unambiguous reproduction success.
+
+Gap: Unstated baseline controls no distinction between using pre-trained checkpoints vs. retraining from scratch, or verifying baseline detection accuracy first.Decision: Standardize on fixed checkpoints or retrained models with pinned random seeds and frozen dependencies, and verify baseline NSL-KDD detection accuracy before evaluating explanation fidelity.
 ----------------------------------------------------------------------------------
 Milestone #3:
 
