@@ -1,16 +1,16 @@
-Claim #1:
+Milestone #1:
 
 Risk 1 (Compute/Time Constraints): “Full execution of training loops across all models may exceed available local GPU limits. Mitigation: Focus primarily on pre-trained checkpoints and downsized verification smoke tests as documented in the artifact.”
 
 Risk 2 (Data Preprocessing Errors): “PCAP parsing errors or missing preprocessed features in the raw Kitsune data bundle. Mitigation: Validate data pipeline integrity using the repository's provided Jupyter notebooks (kitsune.ipynb) before running full explanation scripts.”
 
 ---------------------------
-Claim #2:
+Milestone #2:
 Risk 1: Model Architecture Mismatch:The original xNIDS LSTM model generated weight mismatch warnings when loaded into the reconstructed Keras 3 architecture. Some weights were skipped because the layer dimensions did not match the original model. Mitigation: Rebuild the architecture as closely as possible to the original design and validate model outputs after loading the weights. 
 
  Risk 2: Software Compatibility Issues:The original xNIDS code contained deprecated Keras imports and model-loading methods that were incompatible with current TensorFlow/Keras versions, requiring source code patches. Mitigation: Update deprecated API calls, document all modifications, and maintain version-controlled fixes to ensure future reproducibility.
 ---------------------------
-Claim #3:
+Milestone #3:
 Risk 1: Metric and Method Ambiguity: The paper does not specify how MAZ scores are normalized, how the histogram is binned, whether curves are pooled across samples, or how the sampler and baselines are configured. In our run, LIME (0.9705) and SHAP (0.9496) scored above xNIDS (0.8530), and LEMNA (0.2182) looked degenerate, so the ranking may reflect our implementation choices rather than the methods. Mitigation: Fix the pass criterion as the ordering xNIDS > SHAP/LIME > LEMNA, report AUC under alternative normalizations and bin counts, compare baselines at matched sparsity, and diff our implementation against the CactiLab/code-xNIDS artifact.
 
 Risk 2: Detector and Sample Mismatch: Our PyTorch KitNET reimplementation reaches recall 0.737 versus 0.997 in the paper, and we explained only 25 true-positive alerts, so the explained population and the statistical noise differ from the original evaluation. Mitigation: Compare against the official KitNET or tune ours, run at least 200 explained alerts across multiple seeds with confidence intervals, and pin dependencies (the code needs NumPy 2.0 or later for np.trapezoid) so results can be repeated.
