@@ -1,20 +1,20 @@
 Track ambiguities in the original paper and the practical choices we made to resolve them.
 
-Claim #1:
+Milestone #1:
 
 Missing Dataset Splits: "The original paper does not explicitly state the train/test split ratio or specific capture indices used for the Kitsune dataset evaluation. Decision: We are using the default capture sequence provided in the repository's data preprocessing scripts."
 
 Environment Dependency Mismatch: "Original code relies on legacy library versions. Decision: We locked dependencies to Python 3.8 and specific PyTorch/scikit-learn versions to avoid breaking changes during model evaluation."
 
 ----------------------------------------------------------------------------------
-Claim #2:
+Milestone #2:
 Legacy Software Dependencies:The xNIDS framework used deprecated TensorFlow/Keras functions that were incompatible with modern software versions, causing execution failures. Decision:Updated outdated Keras imports and apply compatibility patches to the source code. Specifically, deprecated import statements were replaced with supported alternatives.
 
 Model Architecture Compatibility:The original LSTM model could not be loaded directly because of architecture differences between the legacy implementation and Keras 3, resulting in weight-shape mismatch warnings.Decision: Reconstructed the LSTM architecture and load weights using the skip_mismatch=True option to bypass incompatible parameters.
 
 Legacy Model Format:The original models were stored in the older .h5 format, which has reduced support in newer Keras versions.Decision:Converted and save the model using the modern .keras format.
 ----------------------------------------------------------------------------------
-Claim #3:
+Milestone #3:
 
 Unspecified MAZ Normalization: The paper says importance scores are "scaled to [0,1]" but does not state the normalization rule, bin count, or whether curves are pooled across samples. Decision: We scale each explanation as |β| divided by its maximum, pool all scores into one 100-bin histogram, and compute the AUC with the trapezoid rule.
 
