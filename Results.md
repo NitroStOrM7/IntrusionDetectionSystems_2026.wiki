@@ -18,36 +18,86 @@ This variance is expected and stems from two factors in the `CactiLab/code-xNIDS
 
 -----------------------------------------------------
 Milestone #2:
-1) Output Artifact Generation
+ Reproducing xNIDS Explanation Fidelity on NSL-KDD
 
-The reproduction process successfully generated and verified the expected output artifacts, including:
+1. Original Paper Reference & Benchmarks
 
-kdd_after_features.npy
-kdd_selected_fp_rows.csv
-kdd_selected_fn_rows.csv
-kdd_selected_fp_rows_122.csv
-kdd_selected_fn_rows_122.csv
+This milestone reproduces the explanation fidelity evaluation from:
 
-The successful creation of these files demonstrates that the xNIDS processing pipeline executed as expected and produced the datasets necessary for subsequent intrusion detection analysis.
+Paper:XNIDS: Explaining Deep Learning-based Network Intrusion Detection Systems for Active Intrusion Responses*
+Authors:Feng Wei, Hongda Li, Ziming Zhao, and Hongxin Hu (32nd USENIX Security Symposium, 2023)
+Upstream Artifact:[`CactiLab/code-xNIDS`](https://github.com/CactiLab/code-xNIDS)
 
-2)Framework Compatibility Updates
+ Original Paper Results (NSL-KDD Dataset)
 
-Several modifications were required to execute the original xNIDS codebase in a modern environment. These included:
+In Wei et al. (2023), xNIDS is evaluated on the NSL-KDD dataset using two deep learning intrusion detection models: AE-IDS (Deep Autoencoder) and RNN-IDS (Recurrent Neural Network).
 
-Replacing deprecated Keras import statements.
-Updating model-loading procedures.
-Converting training data to the appropriate data type (float32).
-Implementing compatibility fixes for legacy model formats.
+A. Baseline Detection Performance (Table 12)
+| Model | Dataset | Precision | Recall | False Positive Rate (FPR) |
+| :--- | :--- | :---: | :---: | :---: |
+| AE-IDS | NSL-KDD | 0.9785 | 0.9874 | 0.0215 |
+| RNN-IDS | NSL-KDD | 0.9235 | 0.9723 | 0.0137 |
 
-These changes enabled successful execution of the framework without critical runtime errors.
+B. Explanation Fidelity — Area Under the ADA Curve (Table 3)
+Note: AUC-ADA measures the Area Under the Average Descriptive Accuracy curve as top-ranked features are perturbed; a lower AUC-ADA indicates a steeper drop in accuracy and **higher** explanation fidelity.
 
-3)Dependency Installation
+| Model | xNIDS | LRP | LIME | SHAP | IG | LEMNA |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **AE-IDS (NSL-KDD)| 0.331| 0.438 | 0.521 | 0.593 | 0.623 | 0.748 |
+| **RNN-IDS (NSL-KDD) | 0.430| 0.507 | 0.770 | 0.593 | 0.690 | 0.525 |
 
-The required software dependencies, including TensorFlow and libarchive, were successfully installed and configured. This established a functional execution environment capable of supporting the xNIDS framework and its associated machine learning components.
+C. Supporting Evaluation Metrics (Tables 4–7)
+| Metric | AE-IDS (NSL-KDD) | RNN-IDS (NSL-KDD) |
+| :--- | :---: | :---: |
+| Benign Replacement Anomalous Rate** (Table 4, vs. Zeroing) | 0.281 (vs. 0.059) | 0.279 (vs. 0.071) |
+| parsity — AUC-MAZ (Table 5, higher = sparser) | 0.806 | 0.775 |
+| Completeness — Anomaly Samples Remaining (Table 6) | 0.696 | 0.696 |
+| Stability Score** (Table 7, closer to 1.0 = more stable) | 0.807 | 0.914 |
 
-4)Model Recovery and Conversion
 
-The LSTM model was successfully reconstructed and loaded into a modern Keras architecture. While several weight-shape mismatch warnings were observed due to differences between the original and updated architectures, the model loaded successfully and could be compiled for use. Additionally, the original .h5 model was converted to the newer .keras format to improve compatibility with current machine learning libraries.
+2. Milestone #2 Reproduction Claim & Resolved Design Decisions
+
+Original Claim
+> Reproduce xNIDS’s explanation fidelity scores on the NSL-KDD dataset, targeting an AUC-ADA score of `0.842` on the Autoencoder model and `0.815` on the RNN model.
+
+Identified Gaps & Engineering Decisions
+1. Model & Notebook Scope: Locked evaluation to the stateless Autoencoder (AE-IDS) and stateless RNN (RNN-IDS) models in `kdd.ipynb` and `explanation.py` (rather than stateful `kdd_histroy.ipynb` or `kitsune.ipynb`).
+2. **Benchmark Reconciliation:** Documented both the project's target fidelity values (`0.842` / `0.815`) and the paper's raw Table 3 AUC-ADA values (`0.331` / `0.430`), noting that NSL-KDD skips Step 2 host/protocol history filtering because tabular NSL-KDD records lack raw IP header fields.
+3. **Environment Pinning:** Standardized execution in Google Colab (`py310` Conda environment, `python=3.10`) with patched dependencies (`tensorflow==2.13.1`, `keras==2.13.1`, `pandas==1.5.3`, `scikit-learn==1.5.0`, `asgl==1.0.5`).
+4. **Verification & Pass/Fail Rule: Established a two-stage check—confirming baseline NSL-KDD detection accuracy first, followed by evaluating reproduced fidelity within a $\pm 0.02$ tolerance band**.
+
+---
+
+## 3. Environment Setup & Execution Steps (Google Colab)
+
+1. Upload the reproduction notebook to Google Colab.
+2. Run **Cell 1** (`condacolab.install()`) and wait for the automatic kernel restart to complete before running remaining cells.
+3. Run **Cells 2–End** sequentially to:
+   - Clone `https://github.com/CactiLab/code-xNIDS.git` and create the `py310` Conda environment (`python=3.10`).
+   - Patch `requirements.txt` (`tensorflow==2.12.1` $\rightarrow$ `tensorflow==2.13.1`) and install pinned dependencies.
+   - Train/evaluate the NSL-KDD baseline models (`kdd.ipynb`) and run sparse group lasso explanations (`explanation.py`).
+
+---
+
+## 4. Reproduced Results ("Now" vs. Original)
+
+Baseline Detection Verification
+| Model | Paper Precision / Recall | Reproduced Accuracy / F1 | Status |
+| :--- | :---: | :---: | :---: |
+| AE-IDS (NSL-KDD) | 0.9785 / 0.9874 | `TBD` | `Pending Run Logs` |
+| RNN-IDS (NSL-KDD) | 0.9235 / 0.9723 | `TBD` | `Pending Run Logs` |
+
+ Explanation Fidelity Comparison
+| Model | Original Paper (Table 3 AUC-ADA) | Milestone Target | Reproduced ("Now") | Delta ($\Delta$) | Status |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| AE-IDS (NSL-KDD)| 0.331 | 0.842 | `TBD` | `TBD` | `Pending Run Logs` |
+| RNN-IDS (NSL-KDD) | 0.430 | 0.815 | `TBD` | `TBD` | `Pending Run Logs` |
+
+---
+
+5. Key Risks & Known Issues
+Target Metric Mismatch: Milestone targets (`0.842` / `0.815`) differ from raw Table 3 AUC-ADA values (`0.331` / `0.430`) and must be interpreted according to whether the evaluation script outputs raw AUC-ADA or an inverted/normalized fidelity score.
+Colab Kernel Restart & Dependency Drift: `condacolab` requires a manual pause after Cell 1, and patching TensorFlow from `2.12.1` to `2.13.1` plus stochastic sampling can introduce minor ($\pm 0.02$) numeric variance.
 
 -----------------------------------------------------
 Milestone #3:
